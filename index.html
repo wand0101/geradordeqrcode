@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Code PIX</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="card">
+    <header>
+      <h1>Gerador de QR Code PIX</h1>
+      <span class="badge">EMV + CRC16</span>
+    </header>
+
+    <div class="content">
+      <div class="grid">
+        <div class="colspan-2">
+          <label>Chave PIX</label>
+          <input id="pixKey" placeholder="ex.: chave@exemplo.com" />
+        </div>
+        <div>
+          <label>Nome do recebedor</label>
+          <input id="name" placeholder="ex.: WANDERSON" maxlength="25" />
+        </div>
+        <div>
+          <label>Cidade</label>
+          <input id="city" placeholder="ex.: GOIANIA" maxlength="15" />
+        </div>
+        <div>
+          <label>Valor</label>
+          <input id="amount" placeholder="ex.: 49.90" />
+        </div>
+        <div>
+          <label>TXID</label>
+          <input id="txid" placeholder="ex.: PEDIDO123" maxlength="25" />
+        </div>
+        <div class="colspan-2">
+          <label>Mensagem</label>
+          <input id="description" placeholder="ex.: Obrigado pela compra!" maxlength="80" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="btnGenerate">Gerar QR</button>
+        <button id="btnCopy">Copiar payload</button>
+        <button id="btnDownload">Baixar PNG</button>
+        <button id="btnReset">Limpar</button>
+      </div>
+
+      <div class="grid">
+        <div class="out">
+          <label>QR Code</label>
+          <div id="qrcode"></div>
+        </div>
+        <div class="out">
+          <label>Payload PIX</label>
+          <textarea id="payload" readonly></textarea>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      Nome e Cidade são obrigatórios. Para QR estático, usamos PIM “11”.
+    </footer>
+  </div>
+
+  <!-- Lib externa para gerar QR Code -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
